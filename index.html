@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DronePermit Pro — AI Support Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛸</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Config Overlay -->
+    <div id="config-overlay" class="overlay">
+      <div class="config-card">
+        <div class="config-logo">🛸</div>
+        <h1>DronePermit Pro</h1>
+        <p class="config-subtitle">AI-Powered Drone Permit Support</p>
+        <div class="config-divider"></div>
+        <p class="config-desc">Enter your Gemini API key to start.<br>Your key stays in your browser.</p>
+        <input type="password" id="api-key-input" placeholder="AIzaSy..." autocomplete="off" />
+        <div class="config-options">
+          <label class="proxy-toggle">
+            <input type="checkbox" id="use-proxy" />
+            <span>Use proxy server <small>(more secure)</small></span>
+          </label>
+          <input type="url" id="proxy-url-input" placeholder="https://your-worker.workers.dev" class="hidden" />
+        </div>
+        <p id="config-error" class="error hidden"></p>
+        <button id="save-key-btn">Connect</button>
+        <p class="config-hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div id="main-layout" class="hidden">
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">🛸</div>
+          <h2>DronePermit Pro</h2>
+          <p class="sidebar-tagline">AI Support Assistant</p>
+        </div>
+
+        <button id="new-chat-btn" class="nav-btn">+ New Chat</button>
+
+        <div class="sidebar-info">
+          <div class="info-item">📋 Flight permit help</div>
+          <div class="info-item">📄 Document requirements</div>
+          <div class="info-item">⏱️ Application delays</div>
+          <div class="info-item">⚠️ Risk assessments</div>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-footer">
+          <div class="rate-limit-indicator">
+            <span class="rate-label">API Limit</span>
+            <span id="rate-counter">15 / 15</span>
+            <div class="rate-bar"><div id="rate-bar-fill" style="width:100%"></div></div>
+          </div>
+          <p id="rate-warning" class="rate-warning hidden"></p>
+          <button id="settings-btn" class="text-btn">⚙ Change API Key</button>
+        </div>
+      </aside>
+
+      <!-- Chat Area -->
+      <main id="chat-area">
+        <div id="chat-header">
+          <button id="menu-toggle" class="menu-btn" aria-label="Toggle sidebar">☰</button>
+          <span>DronePermit Pro Support</span>
+          <span class="model-badge">Gemini 2.5 Flash</span>
+        </div>
+
+        <div id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages">
+          <div class="empty-state">
+            <div class="empty-icon">🛸</div>
+            <h3>How can I help you today?</h3>
+            <p>Ask about drone permits, regulations, or application status.</p>
+          </div>
+        </div>
+
+        <div id="input-area">
+          <div id="typing-indicator" class="typing hidden">
+            <span></span><span></span><span></span>
+            <span class="typing-text">Assistant is typing...</span>
+          </div>
+          <p id="error-banner" class="error-banner hidden" role="alert"></p>
+          <form id="message-form">
+            <textarea id="message-input" rows="1" placeholder="Ask about drone permits..." aria-label="Message input"></textarea>
+            <button type="submit" id="send-btn" aria-label="Send message">Send</button>
+          </form>
+          <p class="input-footer">Enter to send · Shift+Enter for new line</p>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
